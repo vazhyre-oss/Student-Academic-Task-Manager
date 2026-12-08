@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HCDC TaskTrack — Student Academic Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>HCDC TaskTrack</h1>
+      <p class="subtitle">Student Academic Task Manager</p>
+    </header>
+
+    <!-- Live Dashboard -->
+    <section class="dashboard" aria-label="Task Summary Dashboard">
+      <div class="stat-card">
+        <span class="stat-label">Total Academic Tasks</span>
+        <span class="stat-value" id="totalCount">0</span>
+      </div>
+      <div class="stat-card pending-stat">
+        <span class="stat-label">Pending Tasks</span>
+        <span class="stat-value" id="pendingCount">0</span>
+      </div>
+      <div class="stat-card completed-stat">
+        <span class="stat-label">Completed Tasks</span>
+        <span class="stat-value" id="completedCount">0</span>
+      </div>
+    </section>
+
+    <main class="main-grid">
+      <!-- Add Task Form -->
+      <section class="card form-section" aria-label="Add Academic Task">
+        <h2>Add Academic Task</h2>
+        <form id="taskForm" novalidate>
+          <div class="form-group">
+            <label for="taskTitle">Task Title</label>
+            <input
+              type="text"
+              id="taskTitle"
+              placeholder="e.g., Introduction to Programming"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="subjectName">Subject Name</label>
+            <input
+              type="text"
+              id="subjectName"
+              placeholder="e.g., HCDC TaskTrack"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="taskType">Task Type</label>
+            <select id="taskType" required>
+              <option value="" disabled selected>Select task type</option>
+              <option value="Assignment">Assignment</option>
+              <option value="Quiz">Quiz</option>
+              <option value="Examination">Examination</option>
+              <option value="Project">Project</option>
+              <option value="Laboratory Activity">Laboratory Activity</option>
+            </select>
+          </div>
+
+          <p class="error-msg" id="errorMsg" role="alert"></p>
+
+          <button type="submit" class="btn btn-primary">Add Task</button>
+        </form>
+      </section>
+
+      <!-- Filter & Task List -->
+      <section class="card tasks-section" aria-label="Academic Tasks List">
+        <div class="tasks-header">
+          <h2>Academic Tasks</h2>
+          <div class="filter-group" role="group" aria-label="Filter tasks">
+            <button type="button" class="filter-btn active" data-filter="All">All Tasks</button>
+            <button type="button" class="filter-btn" data-filter="Pending">Pending</button>
+            <button type="button" class="filter-btn" data-filter="Completed">Completed</button>
+          </div>
+        </div>
+
+        <div id="taskList" class="task-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
